@@ -558,19 +558,24 @@ export function TripTrackingDashboard({ uniqueCode }: { uniqueCode?: string }) {
           ? null
           : (shipmentData.shipment.pick_finished_at || firstPick?.finished_at || null);
 
+        const lastDrop = deliveries[deliveries.length - 1];
+        const dropGateIn = lastDrop?.arrived_at || shipmentData.shipment.drop_arrived_at || null;
+        const dropGateOut = lastDrop?.finished_at || shipmentData.shipment.drop_finished_at || null;
+
         setApiData({
           ...shipmentData.shipment,
           pick_arrived_at: pickGateIn,
           pick_finished_at: pickGateOut,
+          drop_arrived_at: dropGateIn,
+          drop_finished_at: dropGateOut,
           gps: shipmentData.gps,
         });
 
         setPickGateInTime(pickGateIn);
         setPickGateOutTime(pickGateOut);
 
-        const lastDrop = deliveries[deliveries.length - 1];
-        setDropGateInTime(shipmentData.shipment.drop_arrived_at || lastDrop?.arrived_at || null);
-        setDropGateOutTime(shipmentData.shipment.drop_finished_at || lastDrop?.finished_at || null);
+        setDropGateInTime(dropGateIn);
+        setDropGateOutTime(dropGateOut);
         // Extract deviation count and total distance
         const deviations = shipmentData.shipment.deviation?.deviations || [];
         const deviationCountFromApi = deviations.length;
