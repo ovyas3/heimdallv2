@@ -18,7 +18,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
     try {
         const response = await fetch(
-            `https://live-api.instavans.com/api/raccoon/shipment?unique_code=${encodeURIComponent(uniqueCode)}`,
+            `https://prod-api.instavans.com/api/raccoon/shipment?unique_code=${encodeURIComponent(uniqueCode)}`,
             { next: { revalidate: 3600 } } 
         );
         
