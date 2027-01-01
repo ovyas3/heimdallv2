@@ -91,7 +91,7 @@ The TripTracker integrates with the following APIs:
 - `/api/raccoon/epods` - ePOD documents
 - `/api/raccoon/halt` - Halt/stoppage data
 
-Base API URL: `https://live-api.instavans.com`
+Base API URL: `https://prod-api.instavans.com`
 
 ## Configuration
 
